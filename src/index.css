@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Manrope', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Official NUSA Corporate Palette (nusatech.asia) */
+  --nusa-white: #FFFFFF;
+  --nusa-navy: #101B2B;
+  --nusa-navy-soft: #1B293D;
+  --nusa-blue: #1769C2;
+  --nusa-blue-hover: #1256A1;
+  --nusa-cyan: #0EA5C6;
+  --nusa-grey: #F7F8FA;
+  --nusa-light-blue: #EAF2FC;
+  --nusa-border: #E3E8EF;
+  --nusa-text: #101B2B;
+  --nusa-body: #3A4859;
+  --nusa-muted: #5C6B7E;
+
+  /* Legacy compatibility aliases for authenticated portal */
+  --nusa-deep-blue: #101B2B;
+  --nusa-tech-blue: #1769C2;
+  --nusa-tosca: #0EA5C6;
+  --nusa-light-tosca: #EAF2FC;
+  --nusa-surface: #F7F8FA;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.65;
+    background-color: var(--nusa-white);
+    color: var(--nusa-text);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--nusa-blue);
+    outline-offset: 2px;
+  }
+}
+
+/* Editorial Corporate Typography Scale */
+.type-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 4.4vw, 3.85rem);
+  line-height: 1.07;
+  letter-spacing: -0.032em;
+  font-weight: 700;
+}
+
+.type-page-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 3.2vw, 2.75rem);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.type-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.9vw, 2.5rem);
+  line-height: 1.18;
+  letter-spacing: -0.024em;
+  font-weight: 700;
+}
+
+.type-subsection-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  line-height: 1.25;
+  letter-spacing: -0.018em;
+  font-weight: 700;
+}
+
+.type-card-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+  line-height: 1.32;
+  letter-spacing: -0.012em;
+  font-weight: 600;
+}
+
+.type-lead {
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  font-weight: 400;
+}
+
+.type-body {
+  font-size: 0.96875rem;
+  line-height: 1.68;
+  font-weight: 400;
+}
+
+.type-body-sm {
+  font-size: 0.9125rem;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.type-nav {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.type-button {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.type-label {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.type-meta {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.type-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Single-elevation flat architectural cards (hairline border, subtle hover) */
+.nusa-surface-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E3E8EF;
+  border-radius: 14px;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.nusa-surface-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(23, 105, 194, 0.32);
+  box-shadow: 0 14px 32px -18px rgba(16, 27, 43, 0.14);
+}
+
+/* Compatibility card class for authenticated portal */
+.nusa-card,
+.bos-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E3E8EF;
+  border-radius: 12px;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease;
+}
+
+.nusa-card-interactive:hover,
+.bos-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(23, 105, 194, 0.35);
+}
+
+/* Subtle compositor-only scroll reveal */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle architectural grid background */
+.nusa-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(16, 27, 43, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 27, 43, 0.032) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
